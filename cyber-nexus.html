@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciber-Nexus | Universal Elite Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Michroma&family=Orbitron:wght@400;900&family=Space+Mono:wght@400;700&family=Audiowide&display=swap');
+
+        :root {
+            --plasma-blue: #00d4ff;
+            --plasma-purple: #9200ff;
+            --electric-cyan: #00f7ff;
+            --void-black: #02020a;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--void-black);
+            color: #d1d5db;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .font-header { font-family: 'Michroma', sans-serif; }
+        .font-glitch { font-family: 'Major Mono Display', monospace; }
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+        .font-nexus { font-family: 'Audiowide', cursive; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 2rem;
+        }
+
+        .nexus-bg {
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(146, 0, 255, 0.08) 0%, transparent 80%),
+                linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        .active-tab {
+            background: rgba(0, 247, 255, 0.1);
+            border-left: 4px solid var(--electric-cyan);
+            color: var(--electric-cyan);
+        }
+
+        .node-pulse {
+            width: 10px; height: 10px;
+            background: var(--electric-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--electric-cyan);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+
+        .satellite-orbit {
+            width: 260px; height: 260px;
+            border: 1px dashed rgba(0, 247, 255, 0.2);
+            border-radius: 50%;
+            animation: rotate 25s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        #terminal::-webkit-scrollbar { width: 4px; }
+        #terminal::-webkit-scrollbar-thumb { background: var(--electric-cyan); border-radius: 10px; }
+
+        .view-content { animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="nexus-bg flex">
+
+    <aside class="w-72 bg-black/40 border-r border-white/5 flex flex-col p-6 z-50 m-4 rounded-[2.5rem] glass">
+        <div class="mb-10 text-center">
+            <h1 class="font-nexus text-xl text-cyan-400 tracking-tighter">GENESIS OMNI</h1>
+            <p class="text-[8px] font-glitch text-slate-500 mt-2">UNIVERSAL_EDITION_v7.0</p>
+        </div>
+
+        <nav class="flex-1 space-y-1 overflow-y-auto pr-2 scroll-hide">
+            <p class="text-[9px] font-bold text-slate-600 mb-2 mt-4 px-4 uppercase tracking-[0.2em]">Infraestructura</p>
+            <button onclick="nav('ocean')" id="nav-ocean" class="w-full text-left p-3 rounded-xl flex items-center gap-3 active-tab transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>🌊</span> CABLES SUBMARINOS
+            </button>
+            <button onclick="nav('iot')" id="nav-iot" class="w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>🏙️</span> SMART CITY
+            </button>
+
+            <p class="text-[9px] font-bold text-slate-600 mb-2 mt-4 px-4 uppercase tracking-[0.2em]">Ciber-Defensa</p>
+            <button onclick="nav('space')" id="nav-space" class="w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>🛰️</span> DEFENSA ORBITAL
+            </button>
+            <button onclick="nav('ai')" id="nav-ai" class="w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>🧠</span> LABORATORIO IA
+            </button>
+            <button onclick="nav('bio')" id="nav-bio" class="w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>👁️</span> BÚNKER BIOMÉTRICO
+            </button>
+
+            <p class="text-[9px] font-bold text-slate-600 mb-2 mt-4 px-4 uppercase tracking-[0.2em]">Avanzado</p>
+            <button onclick="nav('quantum')" id="nav-quantum" class="w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>⚛️</span> CRIPTO-CUÁNTICA
+            </button>
+            <button onclick="nav('gov')" id="nav-gov" class="w-full text-left p-3 rounded-xl flex items-center gap-3 transition-all text-[11px] hover:bg-white/5 font-bold">
+                <span>⚖️</span> GOBERNANZA
+            </button>
+        </nav>
+
+        <div class="mt-6 p-5 glass border-purple-500/20 text-center">
+            <div class="flex justify-between text-[9px] mb-2 font-bold text-cyan-400">
+                <span>CONCIENCIA</span>
+                <span id="xp-text">45%</span>
+            </div>
+            <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-600 transition-all duration-700" style="width: 45%"></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col p-6 overflow-hidden">
+        
+        <header class="flex justify-between items-center mb-6 px-6">
+            <div class="flex gap-12">
+                <div>
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Saldo de Red</p>
+                    <h2 id="balance" class="text-2xl font-cyber text-yellow-400">₿ 12,450</h2>
+                </div>
+                <div class="hidden md:block">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Seguridad</p>
+                    <p class="text-xs text-green-400 font-bold">● PROTOCOLO GENESIS ACTIVO</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="status-mini" class="text-[9px] text-cyan-500 font-mono text-right animate-pulse">SISTEMA EN ESPERA...</div>
+                <div class="w-10 h-10 rounded-xl border border-cyan-500/30 bg-cyan-500/10 flex items-center justify-center text-xl">👤</div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto pr-2">
+
+            <section id="view-ocean" class="view-content h-[500px] glass overflow-hidden relative border-cyan-500/10">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,#001a33_0%,#02020a_100%)] opacity-80"></div>
+                <div class="absolute top-1/4 left-1/3 flex flex-col items-center">
+                    <div class="node-pulse"></div>
+                    <span class="text-[8px] mt-2 text-cyan-400 font-bold uppercase">Nodo_Atlántico_01</span>
+                </div>
+                <div id="broken-cable" class="absolute bottom-1/4 right-1/4 flex flex-col items-center">
+                    <div class="node-pulse bg-red-600 shadow-red-600 animate-bounce"></div>
+                    <span class="text-[8px] mt-2 text-red-500 font-bold uppercase">Corte detectado en fibra</span>
+                    <button onclick="repairSystem('cable')" class="mt-2 px-4 py-1 bg-red-600 text-[9px] font-black rounded-full hover:bg-red-500">ENVIAR ROV</button>
+                </div>
+                <div class="absolute bottom-6 left-6 p-6 glass max-w-xs bg-black/40">
+                    <h3 class="text-xs font-bold text-cyan-400 mb-2 uppercase">Mapeo Submarino</h3>
+                    <p class="text-[10px] leading-relaxed">Repara las brechas físicas para evitar un apagón de datos continental.</p>
+                </div>
+            </section>
+
+            <section id="view-iot" class="view-content hidden grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass h-80 relative flex items-center justify-center bg-black/40 border-cyan-500/10">
+                    <div onclick="repairSystem('node')" class="absolute top-10 left-20 p-4 bg-green-500/20 border border-green-500 rounded-full cursor-pointer">🏥</div>
+                    <div id="broken-iot" onclick="repairSystem('node')" class="absolute bottom-10 right-20 p-4 bg-red-500/20 border border-red-500 rounded-full cursor-pointer animate-pulse">⚡</div>
+                    <div class="absolute top-1/2 left-1/2 p-4 bg-green-500/20 border border-green-500 rounded-full cursor-pointer">🚦</div>
+                </div>
+                <div class="glass p-6 flex flex-col h-full border-l-4 border-cyan-400">
+                    <h3 class="text-[10px] font-bold text-slate-500 uppercase mb-4">Terminal de Incidentes</h3>
+                    <div id="terminal" class="flex-1 font-mono text-[10px] text-green-500 space-y-2 overflow-y-auto">
+                        <p>> Escaneo de red urbana iniciado...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-space" class="view-content hidden grid lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6">
+                    <h2 class="font-header text-3xl italic">LINK G-NEXUS</h2>
+                    <div class="glass p-8 border-purple-500/20">
+                        <label class="text-[10px] font-bold text-purple-400 block mb-4 uppercase">Sintonización de Cifrado</label>
+                        <input type="range" class="w-full accent-cyan-400" oninput="updateSpace(this.value)">
+                        <div class="flex justify-between mt-4 font-mono text-xs">
+                            <span id="space-val">50 GHz</span>
+                            <span id="space-status" class="text-red-500">INCONSISTENTE</span>
+                        </div>
+                    </div>
+                    <button onclick="lockOrbital()" class="w-full py-4 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-2xl font-black text-xs uppercase shadow-lg">Establecer Enlace</button>
+                </div>
+                <div class="flex justify-center relative">
+                    <div class="satellite-orbit flex items-center justify-center">
+                        <div class="absolute -top-4 text-4xl">🛰️</div>
+                        <div class="w-24 h-24 bg-cyan-500/10 border-2 border-cyan-500 rounded-full animate-pulse flex items-center justify-center text-4xl">🌍</div>
+                        <div id="laser" class="absolute h-1 bg-cyan-400 shadow-[0_0_15px_#00f7ff] opacity-0 transition-all" style="width: 140px; transform: rotate(-90deg) translateY(-70px);"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-ai" class="view-content hidden flex items-center justify-center">
+                <div class="max-w-xl w-full glass p-10 text-center">
+                    <div class="text-6xl mb-6">🤖</div>
+                    <p id="ai-text" class="text-lg italic font-bold mb-10 leading-relaxed">"URGENTE: Tu cuenta ha sido bloqueada. Haz clic para recuperar acceso."</p>
+                    <div class="flex gap-4">
+                        <button onclick="trainIA(true)" class="flex-1 py-4 bg-red-600/10 border border-red-500/40 text-red-500 rounded-xl font-bold uppercase text-xs hover:bg-red-600 hover:text-white transition">Phishing</button>
+                        <button onclick="trainIA(false)" class="flex-1 py-4 bg-green-600/10 border border-green-500/40 text-green-500 rounded-xl font-bold uppercase text-xs hover:bg-green-600 hover:text-white transition">Seguro</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-bio" class="view-content hidden flex items-center justify-center">
+                <div class="max-w-md w-full glass p-12 text-center">
+                    <div class="w-32 h-32 border-2 border-cyan-500 rounded-full mx-auto mb-8 flex items-center justify-center text-5xl relative overflow-hidden">
+                        <div id="bio-fill" class="absolute inset-0 bg-cyan-500/20 -translate-y-full"></div>
+                        <span id="bio-icon">👁️</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <button onmousedown="startBio('retina')" onmouseup="stopBio()" class="p-6 glass hover:border-cyan-500 transition">👁️</button>
+                        <button onmousedown="startBio('finger')" onmouseup="stopBio()" class="p-6 glass hover:border-purple-500 transition">☝️</button>
+                        <button onmousedown="startBio('voice')" onmouseup="stopBio()" class="p-6 glass hover:border-red-500 transition">🗣️</button>
+                    </div>
+                    <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                        <div id="bio-bar" class="h-full bg-cyan-400" style="width: 0%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-quantum" class="view-content hidden flex flex-col items-center justify-center h-full space-y-8">
+                <div class="text-7xl">⚛️</div>
+                <h2 class="font-header text-3xl">QKD KEY GENERATOR</h2>
+                <div class="max-w-md w-full glass p-8 space-y-6">
+                    <button onclick="genKey()" class="w-full py-4 bg-purple-600 rounded-2xl font-bold text-xs uppercase hover:bg-purple-500 transition">Entrelazar Partículas</button>
+                    <div id="key-res" class="p-4 bg-black/60 rounded-xl font-mono text-xs text-purple-400 break-all text-center min-h-[60px]">ESPERANDO SECUENCIA...</div>
+                </div>
+            </section>
+
+            <section id="view-gov" class="view-content hidden">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass p-10">
+                        <h3 class="text-cyan-400 font-bold mb-4 uppercase text-xs tracking-widest">Referéndum Digital</h3>
+                        <p class="text-sm leading-relaxed mb-10">¿Debería existir un "Derecho al Olvido" absoluto en toda la red de IA global?</p>
+                        <div class="flex gap-4">
+                            <button onclick="vote()" class="flex-1 py-4 bg-green-600/20 border border-green-500/40 text-green-500 rounded-2xl font-black uppercase text-xs">SÍ</button>
+                            <button onclick="vote()" class="flex-1 py-4 bg-red-600/20 border border-red-500/40 text-red-500 rounded-2xl font-black uppercase text-xs">NO</button>
+                        </div>
+                    </div>
+                    <div class="glass p-10 flex flex-col justify-center items-center text-center">
+                        <div class="text-6xl mb-4">🗳️</div>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Participación en la Cadena</p>
+                        <p class="text-5xl font-header">92.7%</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="h-12 border-t border-white/5 flex items-center justify-between px-6 bg-black/30 text-[9px] font-mono uppercase tracking-[0.2em]">
+            <div class="flex gap-8">
+                <span class="text-green-500">En Línea</span>
+                <span class="text-slate-600">Latencia: 14ms</span>
+                <span id="log-mini" class="text-cyan-500">Conexión Segura Establecida</span>
+            </div>
+            <div class="text-slate-700">Omni-Infinite System © 2026</div>
+        </footer>
+    </main>
+
+    <div id="lockdown" class="fixed inset-0 bg-red-950/98 z-[100] hidden flex items-center justify-center backdrop-blur-3xl">
+        <div class="max-w-md w-full glass border-red-600 border-2 p-12 text-center shadow-[0_0_100px_rgba(255,0,0,0.4)]">
+            <h2 class="text-3xl font-header text-red-600 mb-4">SISTEMA BLOQUEADO</h2>
+            <p class="text-[10px] mb-10 font-mono">DICCIONARIO_ATTACK: INGRESAR PIN "1234"</p>
+            <input type="password" id="pin" class="w-full bg-black border border-red-600 p-4 text-center text-3xl text-white rounded-2xl mb-8 outline-none">
+            <button onclick="unlock()" class="w-full py-5 bg-red-600 font-black rounded-2xl hover:bg-red-500 transition">BYPASS DE EMERGENCIA</button>
+        </div>
+    </div>
+
+    <script>
+        // ESTADO GLOBAL
+        let game = { balance: 12450, xp: 45, aiIdx: 0, bioProg: 0 };
+        let bioTimer;
+
+        const aiDataset = [
+            { t: "¡GANASTE! Haz clic aquí para reclamar tu premio de $1M.", s: true },
+            { t: "Tu contraseña de Amazon expira hoy. Cambia aquí.", s: true },
+            { t: "Confirmación de envío de tu pedido #4451.", s: false },
+            { t: "La reunión se movió para las 4:00 PM.", s: false }
+        ];
+
+        // NAVEGACIÓN
+        function nav(id) {
+            document.querySelectorAll('.view-content').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-tab'));
+            document.getElementById(`view-${id}`).classList.remove('hidden');
+            document.getElementById(`nav-${id}`).classList.add('active-tab');
+            writeLog(`Navegando a Módulo: ${id.toUpperCase()}`);
+        }
+
+        // ACCIONES DE REPARACIÓN
+        function repairSystem(type) {
+            if(type === 'cable') {
+                document.getElementById('broken-cable').innerHTML = '<div class="node-pulse"></div><span class="text-[8px] mt-2 text-cyan-400 font-bold">CONEXIÓN RESTAURADA</span>';
+                addBalance(2000);
+            } else {
+                const node = document.getElementById('broken-iot');
+                node.className = node.className.replace('red', 'green').replace('animate-pulse', '');
+                addBalance(1500);
+            }
+            addXP(20);
+            writeLog(`SISTEMA_${type.toUpperCase()}: Reparado exitosamente.`);
+        }
+
+        // DEFENSA ORBITAL
+        function updateSpace(v) {
+            document.getElementById('space-val').innerText = v + " GHz";
+            const s = document.getElementById('space-status');
+            if(v > 80 && v < 95) {
+                s.innerText = "SINTONÍA ÓPTIMA";
+                s.className = "text-cyan-400 animate-pulse";
+            } else {
+                s.innerText = "INCONSISTENTE";
+                s.className = "text-red-500";
+            }
+        }
+        function lockOrbital() {
+            const v = document.querySelector('#view-space input').value;
+            if(v > 80 && v < 95) {
+                document.getElementById('laser').style.opacity = "1";
+                writeLog("ORBITAL: Satélite G-Nexus sincronizado.");
+                addXP(25);
+            }
+        }
+
+        // BIOMETRÍA
+        function startBio(type) {
+            document.getElementById('bio-icon').innerText = type === 'retina' ? '👁️' : (type === 'finger' ? '☝️' : '🗣️');
+            bioTimer = setInterval(() => {
+                game.bioProg += 4;
+                document.getElementById('bio-bar').style.width = game.bioProg + "%";
+                document.getElementById('bio-fill').style.transform = `translateY(-${100 - game.bioProg}%)`;
+                if(game.bioProg >= 100) {
+                    clearInterval(bioTimer);
+                    writeLog(`BIO: Identidad ${type} verificada.`);
+                    addXP(15);
+                }
+            }, 50);
+        }
+        function stopBio() {
+            clearInterval(bioTimer);
+            game.bioProg = 0;
+            document.getElementById('bio-bar').style.width = "0%";
+            document.getElementById('bio-fill').style.transform = "translateY(-100%)";
+        }
+
+        // IA LAB
+        function trainIA(isPhishing) {
+            const current = aiDataset[game.aiIdx % aiDataset.length];
+            if(isPhishing === current.s) {
+                addXP(20);
+                writeLog("IA_LAB: Entrenamiento correcto.");
+            }
+            game.aiIdx++;
+            document.getElementById('ai-text').innerText = `"${aiDataset[game.aiIdx % aiDataset.length].t}"`;
+        }
+
+        // CUÁNTICA
+        function genKey() {
+            const res = document.getElementById('key-res');
+            res.innerText = "PROCESANDO FOTONES...";
+            let k = "";
+            setTimeout(() => {
+                for(let i=0; i<42; i++) k += Math.floor(Math.random()*2);
+                res.innerText = "KEY_QKD: " + k;
+                writeLog("CUÁNTICA: Nueva clave generada.");
+            }, 1000);
+        }
+
+        // SISTEMA BASE
+        function addBalance(n) {
+            game.balance += n;
+            document.getElementById('balance').innerText = "₿ " + game.balance.toLocaleString();
+        }
+        function addXP(n) {
+            game.xp = Math.min(100, game.xp + n);
+            document.getElementById('xp-bar').style.width = game.xp + "%";
+            document.getElementById('xp-text').innerText = game.xp + "%";
+        }
+        function writeLog(m) {
+            const t = document.getElementById('terminal');
+            const l = document.getElementById('log-mini');
+            const p = document.createElement('p');
+            p.innerText = `> ${m}`;
+            t.prepend(p);
+            l.innerText = m.toUpperCase();
+        }
+        function vote() { alert("Voto encriptado y enviado a la cadena de bloques."); }
+        function unlock() {
+            if(document.getElementById('pin').value === "1234") {
+                document.getElementById('lockdown').classList.add('hidden');
+                document.getElementById('pin').value = "";
+                writeLog("SISTEMA: Control recuperado por el administrador.");
+            }
+        }
+
+        // ATAQUE ALEATORIO
+        setInterval(() => { if(Math.random() > 0.9) document.getElementById('lockdown').classList.remove('hidden'); }, 120000);
+    </script>
+</body>
+</html>
